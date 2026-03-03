@@ -10,7 +10,7 @@ import java.util.concurrent.ThreadLocalRandom;
 public final class SensorConfig {
     private static final ForgeConfigSpec.Builder BUILDER = new ForgeConfigSpec.Builder();
 
-    private static final ForgeConfigSpec.DoubleValue REDUCTION = BUILDER.defineInRange("DesireItemReductionPercent", 0.80, 0.00, 1.00);
+    private static final ForgeConfigSpec.DoubleValue REDUCTION = BUILDER.defineInRange("DesireItemReductionPercent", 0.50, 0.00, 1.00);
 
     private static final ForgeConfigSpec CONFIG = BUILDER.build();
 

@@ -44,7 +44,7 @@ public class BookmarkData implements IBookmarkData {
     }
 
     @Override
-    public Set<ResourceLocation> getAll() {
+    public Set<ResourceLocation> get() {
         return this.bookmarks;
     }
 
@@ -62,7 +62,7 @@ public class BookmarkData implements IBookmarkData {
         LazyOptional<IBookmarkData> oldData = event.getOriginal().getCapability(BookmarkProvider.BOOKMARK_DATA);
         LazyOptional<IBookmarkData> newData = event.getEntity().getCapability(BookmarkProvider.BOOKMARK_DATA);
         oldData.ifPresent(oldCap -> newData.ifPresent(newCap -> {
-            for (ResourceLocation id : oldCap.getAll()) {
+            for (ResourceLocation id : oldCap.get()) {
                 newCap.add(id);
             }
         }));
@@ -84,7 +84,7 @@ public class BookmarkData implements IBookmarkData {
             CompoundTag tag = new CompoundTag();
             ListTag list = new ListTag();
 
-            for (ResourceLocation id : this.backend.getAll()) {
+            for (ResourceLocation id : this.backend.get()) {
                 list.add(StringTag.valueOf(id.toString()));
             }
 
@@ -94,7 +94,7 @@ public class BookmarkData implements IBookmarkData {
 
         @Override
         public void deserializeNBT(@NotNull CompoundTag tag) {
-            this.backend.getAll().clear();
+            this.backend.get().clear();
             ListTag list = tag.getList("Bookmarks", Tag.TAG_STRING);
 
             for (Tag t : list) {

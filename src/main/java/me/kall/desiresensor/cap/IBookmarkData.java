@@ -8,5 +8,5 @@ public interface IBookmarkData {
     void add(ResourceLocation id);
     void remove(ResourceLocation id);
     boolean contains(ResourceLocation id);
-    Set<ResourceLocation> getAll();
+    Set<ResourceLocation> get();
 }
