@@ -11,5 +11,6 @@ public class DesireNetworker {
 
     public static void register() {
         INSTANCE.registerMessage(id++, ItemBookmarkPacket.class, ItemBookmarkPacket::save, ItemBookmarkPacket::new, ItemBookmarkPacket::handle);
+        INSTANCE.registerMessage(id++, SyncBookmarksPacket.class, SyncBookmarksPacket::save, SyncBookmarksPacket::new, SyncBookmarksPacket::handle);
     }
 }

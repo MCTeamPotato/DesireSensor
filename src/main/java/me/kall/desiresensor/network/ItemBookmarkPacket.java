@@ -28,8 +28,9 @@ public class ItemBookmarkPacket {
     }
 
     public void handle(@NotNull Supplier<NetworkEvent.Context> ctx) {
-        ctx.get().enqueueWork(() -> {
-            ServerPlayer player = ctx.get().getSender();
+        NetworkEvent.Context context = ctx.get();
+        context.enqueueWork(() -> {
+            ServerPlayer player = context.getSender();
             if (player == null) return;
             player.getCapability(BookmarkData.BookmarkProvider.BOOKMARK_DATA).ifPresent(bookmarkData -> {
                 if (this.isRemoval) {
@@ -39,6 +40,6 @@ public class ItemBookmarkPacket {
                 }
             });
         });
-        ctx.get().setPacketHandled(true);
+        context.setPacketHandled(true);
     }
 }
